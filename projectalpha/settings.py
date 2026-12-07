@@ -123,7 +123,7 @@ STATIC_URL = '/static/'
 
 LOGIN_URL = ''
 
-DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+# DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
 
 # AWS settings
 AWS_ACCESS_KEY_ID = ''
@@ -132,7 +132,7 @@ AWS_STORAGE_BUCKET_NAME = ''
 AWS_S3_REGION_NAME = 'ap-south-1'  # e.g., 'us-east-1'
 AWS_QUERYSTRING_AUTH = False  # Optional: makes uploaded file URLs public
 
-MEDIA_URL = f'https://{AWS_STORAGE_BUCKET_NAME}.s3.{AWS_S3_REGION_NAME}.amazonaws.com/'
+# MEDIA_URL = f'https://{AWS_STORAGE_BUCKET_NAME}.s3.{AWS_S3_REGION_NAME}.amazonaws.com/'
 
 CORS_ALLOW_ALL_ORIGINS = True
 TOKENIZERS_PARALLELISM = False

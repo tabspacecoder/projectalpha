@@ -50,7 +50,8 @@ An AI-driven knowledge assistant combines a lightweight, embeddable chatbot with
 
 ### Prerequisites
 
-- Python 3.9.22
+- Python 3.9 (installed and managed by [uv](https://docs.astral.sh/uv/))
+- uv (`brew install uv`)
 - Node.js 22.16.0
 - OpenSearch running (locally or managed)
 - AWS credentials configured for S3 access
@@ -58,16 +59,17 @@ An AI-driven knowledge assistant combines a lightweight, embeddable chatbot with
 ### 1. Backend Setup
 
 ```bash
-pip install -r requirements.txt
+# Create the virtual environment and install dependencies from uv.lock
+uv sync
 
 # Set environment variables (use .env or export)
 export AWS_ACCESS_KEY_ID=...
 export AWS_SECRET_ACCESS_KEY=...
 
 # Run Django server
-python manage.py makemigrations
-python manage.py migrate
-python manage.py runserver
+uv run python manage.py makemigrations
+uv run python manage.py migrate
+uv run python manage.py runserver
 ```
 #### Running OpenSearch in Docker in Local
 

@@ -14,7 +14,7 @@ from .vector_store_opensearch import vectorize_pdf_and_index_in_opensearch_bulk_
 # print("Secret Key:", credentials.secret_key)
 # print("Token:", credentials.token)
 
-s3_storage = S3Boto3Storage()
+# s3_storage = S3Boto3Storage()
 # Create your models here.
 def validate_file_extension(value):
     valid_extensions = ['.pdf']
@@ -33,12 +33,12 @@ class Document(models.Model):
         super().save(*args, **kwargs)
 
         self.process_file(uploaded_file=self.file, name=self.file.name)
-        name = s3_storage.save(name=self.file.name, content=self.file)
-        print("Uploaded File Name : ",name)
+        # name = s3_storage.save(name=self.file.name, content=self.file)
+        # print("Uploaded File Name : ",name)
 
         if is_new:
             self.name = name.split('uploads/')[1]
-            self.url = s3_storage.url(name)
+            # self.url = s3_storage.url(name)
             # file = s3_storage.open('uploads/' + self.name, mode='r')
             # print(file.read())
             super().save(update_fields=['name', 'url'])

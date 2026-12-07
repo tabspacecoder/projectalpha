@@ -26,20 +26,10 @@ RUN apt-get update && apt-get install -y \
     libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
-
 # ---------------------------
-# Install Python 3.9.22 from source
+# Install uv (manages its own Python)
 # ---------------------------
-WORKDIR /usr/src
-
-RUN wget https://www.python.org/ftp/python/3.9.22/Python-3.9.22.tgz && \
-    tar xzf Python-3.9.22.tgz && \
-    cd Python-3.9.22 && \
-    ./configure --enable-optimizations && \
-    make -j$(nproc) && \
-    make altinstall && \
-    ln -s /usr/local/bin/python3.9 /usr/local/bin/python && \
-    ln -s /usr/local/bin/pip3.9 /usr/local/bin/pip
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 
 # ---------------------------
 # Install Node.js 22.16.0
@@ -61,9 +51,11 @@ RUN curl -fsSL https://nodejs.org/dist/v22.16.0/node-v22.16.0-linux-x64.tar.xz -
 # Set work directory
 WORKDIR /app
 
-# Copy Django dependencies
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Copy Django dependencies and lockfile
+COPY pyproject.toml uv.lock .python-version ./
+
+# Sync dependencies from the lockfile (uv installs its own Python 3.9)
+RUN uv sync --frozen --no-dev --compile-bytecode
 
 # Copy full project
 COPY . .

@@ -211,7 +211,7 @@ def message(request):
         # request.session["chat_history"] = summarize_chat_history(original_history, max_turns=10)
         request.session.modified = True
         def getFile(filename):
-            file = s3_storage.open('uploads/' + filename, mode='rb')
+            file = file.open('uploads/' + filename, mode='rb')
             print(file.read())
             return FileResponse(file, as_attachment=True, filename=filename)
         try:
